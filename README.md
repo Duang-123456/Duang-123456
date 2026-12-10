@@ -1,15 +1,22 @@
-# About me
+# 高端 · Gao Duan
 
+同济大学微电子工程与技术专业本科生，2024 年入学。研究方向是数字存算一体、AI 加速器和 SoC 设计。
 
-**Duang-123456/Duang-123456** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### 芯片设计竞赛
 
-Here are some ideas to get you started:
+**基于 E203 的 KWT-1 前馈网络线性层硬件加速器**  
+第九届全国大学生嵌入式芯片与系统设计竞赛，芯片设计赛道全国总决赛一等奖。我的分工是方案设计和比赛服务器测试。
 
-- 🔭 I’m currently working on *microelectronics*.
-- 🌱 I’m currently learning *ai and coding*.
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: duang264558@gmail.com
-- 😄 Pronouns: ...
-- ⚡ Fun fact: =badminton,body building...
+比赛中最影响架构选择的是那条 32 位共享 SRAM 通路。按输入装载、读回和结果写回计算，一层任务至少要约 71,667 拍。最终采用 5×16 广播阵列，门级评估平均 71,780.5 拍。计时从 E203 清进度字一直到最后一个结果写回收到应答，包含搬运和等待。[设计与验证记录](https://github.com/Duang-123456/Duang-123456/blob/main/projects/kwt-e203.md)
+
+### 两个设计实验
+
+**[三值线性层的权重编码与 SRAM 访存](https://github.com/Duang-123456/Duang-123456/tree/main/projects/ternary-sram)**  
+一块 32 项的三值权重用定长编码正好占一个 64 位字，加上一个格式头就可能要读两个字。这里比较了定长、索引和逐块自适应编码。默认合成负载下，自适应权重只有 6,248 字节，同一份数据逐块对齐要读 24,384 次，行内连续打包只需 13,392 次。项目附有位级编解码、整数点积对照和完整扫参表。
+
+**[APB 数据流性能监测 IP](https://github.com/Duang-123456/Duang-123456/tree/main/projects/apb-stream-monitor)**  
+两段 32 拍的轨迹都传了 16 拍数据。一段隔拍阻塞，另一段连续阻塞 16 拍。用 SystemVerilog 写的旁路监测器记录握手、反压和最长阻塞，软件经 APB 一次冻结整组计数。项目附有寄存器表、测试台和可重复运行的 Python 参考模型。
+
+### 研究与课程
+
+目前参与面向三值权重大模型的数字 SRAM 存算一体课题，关注点积归约网络和权重复用。课程学习包括微波、通信原理与数字信号处理。课余喜欢打羽毛球和健身。
